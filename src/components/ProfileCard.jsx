@@ -1,16 +1,19 @@
 
 import "./ProfileCard.css"
 
-export default function ProfileCard(props){
+export default function ProfileCard({src, myName,role,bio,isPresent,age=22}){
 return(
     <div className= "profile-card">
-        <img className="my-photo" src={props.src} alt="pic not found"/>
+        <img className="my-photo" src={src} alt="pic not found"/>
 
-        <h1 className="my-name">{props.myName}</h1>
+        <h1 className="my-name">{myName}</h1>
+        <h2>{age}</h2>
 
-        <h3 className="title">{props.role}</h3>
+        <h3 className="title">{role}</h3>
 
-        <p className="bio">{props.bio}</p>
+        <p className="bio">{bio}</p>
+
+        {isPresent ? <p>is available</p> : <p>is not available</p>}
 
         <div className="social-links">
             <a href="https://github.com/Sahniajaykumar">Github</a>
